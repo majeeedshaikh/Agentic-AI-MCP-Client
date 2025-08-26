@@ -1,0 +1,48 @@
+PRAGMA foreign_keys = ON;
+
+
+CREATE TABLE IF NOT EXISTS users (
+id INTEGER PRIMARY KEY AUTOINCREMENT,
+name TEXT NOT NULL,
+email TEXT NOT NULL UNIQUE,
+created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+
+CREATE TABLE IF NOT EXISTS chats (
+id TEXT PRIMARY KEY,
+user_id INTEGER NOT NULL,
+created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+FOREIGN KEY(user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+
+CREATE TABLE IF NOT EXISTS messages (
+id TEXT PRIMARY KEY,
+chat_id TEXT NOT NULL,
+role TEXT CHECK(role IN ('user','assistant','system')) NOT NULL,
+content TEXT NOT NULL,
+created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+FOREIGN KEY(chat_id) REFERENCES chats(id) ON DELETE CASCADE
+);
+
+
+CREATE TABLE IF NOT EXISTS server_status (
+name TEXT PRIMARY KEY,
+status TEXT NOT NULL, -- Connected | Respawning | Disconnected
+last_heartbeat DATETIME,
+pid INTEGER,
+updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+
+CREATE TABLE IF NOT EXISTS tool_invocations (
+id TEXT PRIMARY KEY,
+chat_id TEXT NOT NULL,
+tool_name TEXT NOT NULL,
+args_json TEXT NOT NULL,
+status TEXT NOT NULL, -- selected | success | error
+duration_ms INTEGER,
+created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+FOREIGN KEY(chat_id) REFERENCES chats(id) ON DELETE CASCADE
+);

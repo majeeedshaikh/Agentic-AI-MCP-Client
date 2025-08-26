@@ -1,0 +1,37 @@
+[
+  {
+    "name": "calculator",
+    "command": "/Users/abdulmajeed/Downloads/calculator-mcp/index.js",
+    "args": ["--stdio"]
+  },
+  {
+    "name": "make-folder",
+    "command": "/Users/abdulmajeed/Downloads/make-folder-mcp/index.js",
+    "args": ["--stdio"]
+  },
+  {
+    "name": "webfetch",
+    "command": "/Users/abdulmajeed/Downloads/webfetch-mcp/index.js",
+    "args": ["--stdio"]
+  },
+  {
+    "name": "attendance",
+    "command": "/Users/abdulmajeed/Downloads/mcp-client-v1/attendance-mcp-wrapper.sh",
+    "args": []
+  },
+  {
+    "name": "sqlite",
+    "command": "/Users/abdulmajeed/Downloads/mcp-client-v1/sqlite-mcp-wrapper.sh",
+    "args": []
+  },
+  {
+    "name": "gmail",
+    "command": "/Users/abdulmajeed/Downloads/mcp-client-v1/gmail-mcp-wrapper.sh",
+    "args": []
+  },
+  {
+    "name": "giki-chatbot",
+    "command": "/Users/abdulmajeed/Downloads/mcp-client-v1/giki-chatbot-mcp-wrapper.sh",
+    "args": []
+  }
+]

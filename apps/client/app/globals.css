@@ -1,0 +1,181 @@
+@import "tailwindcss";
+
+/* GIKI Institute Theme - Global Styles */
+:root {
+  --giki-dark-blue: 220 50% 20%;
+  --giki-blue: 220 60% 40%;
+  --giki-light-blue: 220 70% 60%;
+  --giki-dark-gray: 220 15% 25%;
+  --giki-gray: 220 15% 35%;
+  --giki-light-gray: 220 15% 45%;
+  --giki-black: 0 0% 0%;
+  --giki-white: 0 0% 100%;
+  --giki-accent: 220 80% 50%;
+}
+
+html, body { 
+  height: 100%; 
+  background: linear-gradient(135deg, hsl(var(--giki-black)) 0%, hsl(var(--giki-dark-blue)) 100%);
+}
+
+/* Custom scrollbar for GIKI theme */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--giki-dark-blue));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--giki-blue));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--giki-accent));
+}
+
+/* GIKI Card Component */
+.giki-card {
+  background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(26,54,93,0.1) 100%);
+  backdrop-filter: blur(12px);
+  border: 1px solid hsl(var(--giki-blue) / 0.2);
+  border-radius: 1rem;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* GIKI Button Component */
+.giki-btn-primary {
+  background: linear-gradient(to right, hsl(var(--giki-blue)), hsl(var(--giki-accent)));
+  color: white;
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+  border-radius: 0.75rem;
+  transition: all 0.2s;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.giki-btn-primary:hover {
+  background: linear-gradient(to right, hsl(var(--giki-accent)), hsl(var(--giki-blue)));
+  box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+  transform: translateY(-1px);
+}
+
+.giki-btn-secondary {
+  background: hsl(var(--giki-dark-blue) / 0.2);
+  border: 1px solid hsl(var(--giki-blue) / 0.3);
+  color: hsl(var(--giki-light-blue));
+  font-weight: 500;
+  padding: 0.375rem 0.75rem;
+  border-radius: 0.75rem;
+  transition: all 0.2s;
+}
+
+.giki-btn-secondary:hover {
+  background: hsl(var(--giki-dark-blue) / 0.3);
+}
+
+/* GIKI Input Component */
+.giki-input {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid hsl(var(--giki-blue) / 0.3);
+  color: white;
+  border-radius: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  outline: none;
+  transition: all 0.2s;
+}
+
+.giki-input:focus {
+  border-color: hsl(var(--giki-blue));
+  box-shadow: 0 0 0 2px hsl(var(--giki-blue) / 0.5);
+}
+
+.giki-input::placeholder {
+  color: hsl(var(--giki-light-gray));
+}
+
+/* GIKI Badge Component */
+.giki-badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+  border: 1px solid;
+  padding: 0.125rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+/* Animation classes */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { 
+    transform: translateY(10px); 
+    opacity: 0; 
+  }
+  to { 
+    transform: translateY(0); 
+    opacity: 1; 
+  }
+}
+
+@keyframes flow {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(5px); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.3s ease-out;
+}
+
+.animate-flow {
+  animation: flow 2s ease-in-out infinite;
+}
+
+/* Chat message animations */
+.chat-message {
+  animation: slideUp 0.3s ease-out;
+}
+
+/* Tool registry expand/collapse */
+.tool-server {
+  transition: all 0.3s ease-in-out;
+}
+
+.tool-server.expanded {
+  background: hsl(var(--giki-blue) / 0.1);
+  border-left: 3px solid hsl(var(--giki-blue));
+}
+
+/* Trace flow animation */
+.trace-flow {
+  position: relative;
+}
+
+.trace-flow::before {
+  content: '';
+  position: absolute;
+  left: -10px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, hsl(var(--giki-blue)), hsl(var(--giki-dark-blue)));
+  animation: flow 2s ease-in-out infinite;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .giki-card {
+    border-radius: 0.75rem;
+  }
+}
